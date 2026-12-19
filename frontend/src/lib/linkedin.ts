@@ -45,3 +45,14 @@ export function postsNewestFirst(): LinkedInPost[] {
     (a, b) => publishedAt(b.urn).getTime() - publishedAt(a.urn).getTime(),
   );
 }
+
+/**
+ * TODO 4: Return the `count` newest posts, for the home page.
+ * Reuse postsNewestFirst() — don't sort twice in two places (DRY: Don't Repeat Yourself).
+ * Hint: Array.prototype.slice(start, end) returns a new array.
+ * latestPosts(3) → [Muslim Wedding, First Hackathon Win…, Think Travel…]
+ */
+export function latestPosts(count: number): LinkedInPost[] {
+  
+  return postsNewestFirst(); // ← replace (currently returns all 12)
+}
