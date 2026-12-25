@@ -4,33 +4,32 @@ import { profile } from "@/content/profile";
 
 export function SiteFooter() {
   return (
-    // TODO 8: Style it like the header but with border-t and mt-auto (pushes it to the
-    // bottom on short pages, because <body> is a flex column — see layout.tsx).
-    <footer>
-      {/* TODO 9: "© <year> Ryosuke Kawashima" on the left, profile.links on the right.
-          External links: target="_blank" rel="noopener noreferrer" (same as LinkedInEmbed). */}
-      <p>
-        © <CopyrightYear /> {profile.name}
-      </p>
+    // mt-auto pushes the footer to the bottom on short pages (<body> is a flex column).
+    <footer className="mt-auto border-t border-zinc-200 dark:border-zinc-800">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-sm text-zinc-600 dark:text-zinc-400">
+        <p>
+          © <CopyrightYear /> {profile.name}
+        </p>
+        <div className="flex items-center gap-6">
+          {profile.links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-zinc-900 dark:hover:text-zinc-100"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
     </footer>
   );
 }
 
-/**
- * TODO 10 (Next.js 16 concept): show the current year.
- * With `cacheComponents: true`, Next.js refuses a bare `new Date()` in a Server Component,
- * because it must know: compute once at build time, or fresh on every request?
- * The year changes once a year, so cache it into the static page:
- *
- *   async function CopyrightYear() {
- *     "use cache";
- *     return <>{new Date().getFullYear()}</>;
- *   }
- *
- * Try first: put `new Date().getFullYear()` here WITHOUT "use cache", run `npm run build`,
- * read the error, then add the directive. Reading framework errors is a core skill.
- * Docs: node_modules/next/dist/docs/01-app/03-api-reference/04-functions/io.md
- */
-function CopyrightYear() {
-  return <>2026</>; // ← replace
+// "use cache" stores the year in the static page instead of computing it on every visit.
+async function CopyrightYear() {
+  "use cache";
+  return <>{new Date().getFullYear()}</>;
 }

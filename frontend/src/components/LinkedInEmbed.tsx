@@ -24,6 +24,7 @@ export function LinkedInEmbed({ post }: Props) {
             year: "numeric",
             month: "short",
             day: "numeric",
+            timeZone: "UTC", // same date on every machine, and matches dateTime above
           })}
         </time>
       </header>
