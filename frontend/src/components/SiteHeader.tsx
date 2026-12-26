@@ -4,9 +4,11 @@ import Link from "next/link";
 import { profile } from "@/content/profile";
 
 // Data-driven navigation: add a page = add one line here.
+// Register H2 items on the top bar
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/linkedin", label: "LinkedIn" },
+  { href: "/recommendations", label: "Recommendations" },
 ];
 
 export function SiteHeader() {
