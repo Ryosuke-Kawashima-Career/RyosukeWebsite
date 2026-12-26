@@ -11,7 +11,7 @@ GitHub owns live status. This file defines the order and when each goal is compl
 | **M4 · Full stack live** | [004](../specs/004-linkedin-api/requirements.md), [005](../specs/005-admin-console/requirements.md), [006](../specs/006-backend-hosting/requirements.md) | A post added in the admin page appears on the live site |
 | **M5 · Hardening** | [009](../specs/009-hardening/requirements.md) | Headers, audits, monitoring and accessibility checks in place |
 
-M2 depends on M1 and uses Vercel ([ADR-002](../decisions/ADR-002-hosting.md)). M3 and M4 are independent of each other; swap them if Rust practice matters more than content. Within M4 the order is 004, 005, 006.
+M2 depends on M1 and uses Vercel ([ADR-002](../decisions/ADR-002-hosting.md)). M3 and M4 are independent of each other; swap them if Rust practice matters more than content. Within M4, the read-only API goes to AWS first (004 T1–T5, then 006). Login and the admin routes follow (005 with 004 T6), so no admin route is ever online without a login. Guides: [M3](../specs/007-recommendations/context/m3_guide.md), [M4](../specs/006-backend-hosting/context/m4_guide.md).
 
 ## Later ideas
 - ECS Fargate, RDS and CloudFront, defined in Terraform.
