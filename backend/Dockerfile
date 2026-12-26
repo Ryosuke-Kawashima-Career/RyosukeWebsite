@@ -1,5 +1,5 @@
-FROM rust:1.90-slim AS chef
-RUN cargo install cargo-chef --locked
+FROM rust:1.90-slim-bookworm AS chef
+RUN cargo install cargo-chef --locked --version 0.1.78
 WORKDIR /app
 
 FROM chef AS planner
