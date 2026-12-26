@@ -5,5 +5,10 @@ target/
 node_modules/
 .next/
 *.log
-dev/
+# Coding agents
+.agents
 .claude/
+# Spec-driven-development
+/dev/workspace/*
+!/dev/workspace/README.md
+/dev/output/*/
