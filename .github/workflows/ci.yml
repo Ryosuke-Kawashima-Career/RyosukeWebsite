@@ -39,6 +39,9 @@ jobs:
       - run: npm run lint
       - run: npx tsc --noEmit
       - run: npm run build
+      - run: npm run lint
+      - run: npx next typegen
+      - run: npx tsc --noEmit
 
   docker:
     runs-on: ubuntu-latest

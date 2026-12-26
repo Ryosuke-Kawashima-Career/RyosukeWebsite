@@ -1,6 +1,6 @@
 # requirements
 
-Accepted · not built
+Accepted · partly built
 
 The host is Vercel; see [ADR-002](../../decisions/ADR-002-hosting.md).
 

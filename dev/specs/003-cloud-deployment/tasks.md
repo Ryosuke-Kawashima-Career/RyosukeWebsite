@@ -1,11 +1,11 @@
 # tasks
 
-The host is decided (ADR-002). Work in order:
+The site is live at <https://ryosuke-website.vercel.app>, and both pages and the header were checked there on 2026-12-26 (DP-01, DP-05, DP-06). Remaining work, in order. [m2_guide.md](context/m2_guide.md) explains each step.
 
-- **T1** Protect `main`: require a PR and the `backend`, `frontend` and `docker` checks (DP-04).
-- **T2** Ryosuke creates a Vercel account with GitHub and imports the repo with Root Directory `frontend` (DP-01, DP-06).
-- **T3** Check both pages and the header on the live URL (DP-05).
-- **T4** Prove the loop: add one post through a PR, check the preview, merge, and see it live (DP-02, DP-03).
+- **T1** Make CI pass: run `npx next typegen` before `tsc` in `ci.yml` and `scripts/check.py`. Then fix anything the `docker` job reveals.
+- **T2** Turn off GitHub Pages, which publishes a second site from this repository.
+- **T3** Protect `main`: require a PR, 0 approvals, and the `backend`, `frontend` and `docker` checks (DP-04). After T1.
+- **T4** Prove the loop: a broken PR is blocked, its fix shows on a preview, and the merge goes live (DP-02, DP-03, DP-04). After T3.
 - **T5** Add the live URL and publishing steps to `README.md`.
 - **T6** Optional: buy a domain, create the DNS records, and set it as the site's URL (DP-07).
 
