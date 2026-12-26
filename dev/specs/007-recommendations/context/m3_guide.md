@@ -51,6 +51,8 @@ Look at the Vercel preview. Merge only when all checks pass.
 
 ## Task 0. Finish the M2 gate
 
+**Status:** the CI fix is merged (PR 5). GitHub Pages and the protection of `main` are still to do.
+
 **Why.** PR 4 was merged while CI was red. The new line was added after the step that fails, so CI stops before reaching it. Steps run from top to bottom and stop at the first failure.
 
 Branch: `fix/ci-step-order`. In `.github/workflows/ci.yml`, make the end of the `frontend` job exactly this. Each command appears once:
@@ -68,6 +70,8 @@ Branch: `fix/ci-step-order`. In `.github/workflows/ci.yml`, make the end of the 
 Then do tasks 2 and 3 of the [M2 guide](../../003-cloud-deployment/context/m2_guide.md): turn off GitHub Pages and protect `main`. With protection on, GitHub would have blocked the merge of PR 4.
 
 ## Task 1. Add a test runner
+
+**Status:** the changes below, with two tests for the LinkedIn list, are ready on `chore/frontend-tests`. Read them, then open the PR.
 
 Branch: `chore/frontend-tests`.
 

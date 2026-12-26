@@ -19,6 +19,7 @@ if sys.argv[1:] != ["--docs"]:
     # Same commands as .github/workflows/ci.yml, except the Docker builds.
     lanes += [
         [("frontend", "npm run lint")],
+        [("frontend", "npm test")],
         [("frontend", "npx next typegen"), ("frontend", "npx tsc --noEmit"), ("frontend", "npm run build")],
         [("backend", "cargo fmt --check")],
         [("backend", "cargo clippy --all-targets -- -D warnings"), ("backend", "cargo test")],
