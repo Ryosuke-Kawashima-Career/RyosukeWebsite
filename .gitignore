@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 target/
+__pycache__/
 node_modules/
 .next/
 *.log
