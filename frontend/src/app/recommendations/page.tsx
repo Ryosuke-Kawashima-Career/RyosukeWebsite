@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RecommendationCard } from "@/components/RecommendationCard";
+import { RecommendationFilters } from "@/components/RecommendationFilters";
 import { recommendations } from "@/content/recommendations";
 
 export const metadata: Metadata = {
@@ -14,6 +15,8 @@ export default function RecommendationsPage() {
       <p className="mt-2 text-zinc-600 dark:text-zinc-400">
         Books, videos, and sites I find worth sharing.
       </p>
+
+      <RecommendationFilters />
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {recommendations.map((item) => (
